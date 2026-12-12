@@ -225,6 +225,9 @@ main{padding:clamp(28px,5vw,72px) max(5vw,16px) 80px}
 .w h3{font-family:var(--serif);font-size:21px;font-weight:500;margin:4px 0}
 .w p{margin:0;font-size:14.5px;color:var(--mute);line-height:1.55}
 footer{color:var(--mute);font-size:14px;padding-left:46px}
+.back{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));z-index:6;display:flex;align-items:center;gap:6px;min-height:46px;padding:0 18px 0 14px;border-radius:999px;border:1px solid #111;background:var(--bg);color:#111;font:400 15px/1 inherit;font-family:inherit;cursor:pointer;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .25s}
+.back.show{opacity:1;transform:none;pointer-events:auto}
+.back:hover{background:#111;color:#fff}
 </style>
 <main id="main">
   <div class="inner">
@@ -383,6 +386,7 @@ footer{color:var(--mute);font-size:14px;padding-left:46px}
         <p><span class="ja">日本語を専攻。2016 年 12 月に日本語能力試験 N1 に合格しました。</span><span class="en">Majored in Japanese, and passed JLPT N1 in December 2016.</span></p>
       </section>
     </div>
+    <button class="back" id="back" type="button" aria-label="戻る / Back to top"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ja">戻る</span><span class="en">Back</span></button>
     <footer>© 2026 何 雯嘉 Wenjia He</footer>
   </div>
 </main>
@@ -393,6 +397,10 @@ footer{color:var(--mute);font-size:14px;padding-left:46px}
 
 
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('svg.anim').forEach(v=>{try{v.pauseAnimations()}catch(e){}});
+const back=document.getElementById('back');
+const showBack=()=>back.classList.toggle('show',scrollY>320);
+addEventListener('scroll',showBack,{passive:true});showBack();
+back.addEventListener('click',()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});if(location.hash&&location.hash!=='#ja'&&location.hash!=='#en')history.replaceState(null,'',location.pathname+location.search)});
 const app=document.getElementById('app'),tog=document.getElementById('tog');
 const setOpen=(open,save)=>{app.classList.toggle('closed',!open);tog.setAttribute('aria-expanded',open);if(save){try{localStorage.setItem('side',open?'1':'0')}catch(e){}}};
 tog.addEventListener('click',()=>setOpen(app.classList.contains('closed'),true));
