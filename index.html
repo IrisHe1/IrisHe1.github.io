@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>何 雯嘉 | Wenjia He</title>
+<meta name="claude:search" content="A bilingual Japanese and English personal résumé site for a solution engineer. A fixed, collapsible black profile panel on the left lists bio, skills, certifications and languages; the right side scrolls through a career timeline with key results and project cards. Off-white page with black line drawings and serif headings, like a portfolio or online CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Shippori+Mincho:wght@500;700&family=Outfit:wght@300;400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme]{color-scheme:light;--bg:#faf7f0;--side:#2e2e2e;--ink:#111;--mute:#6e6e6e;--line:#e2ddd2;--sw:360px;--serif:"Cormorant Garamond","Shippori Mincho",serif}
+html[lang=ja]{--serif:"Shippori Mincho","Cormorant Garamond",serif}
+h1,h2,.lead{font-family:var(--serif);font-weight:500!important;letter-spacing:.01em}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.8 "Outfit","Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+html[lang=ja] body{font-family:"Zen Kaku Gothic New","Outfit","Hiragino Sans","Noto Sans JP",sans-serif}
+html[lang=ja] .en,html[lang=en] .ja{display:none!important}
+h1,h2,h3{line-height:1.1;margin:0}
+a{color:inherit}
+button{font-family:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{display:grid;grid-template-columns:var(--sw) minmax(0,1fr);min-height:100%;transition:grid-template-columns .3s ease}
+.app.closed{--sw:76px}
+aside{position:sticky;top:0;height:100vh;height:100dvh;background:var(--side);color:#f4f4f4;display:flex;flex-direction:column;overflow:hidden}
+aside{--mute:#a8a8a8;--line:#4a4a4a}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 14px 0 20px}
+.closed .top{flex-direction:column;padding:14px 0 0}
+.tog{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer;display:grid;place-items:center;flex:none}
+.tog:hover{border-color:#f4f4f4}
+.tog svg{transition:transform .3s}
+.closed .tog svg{transform:rotate(180deg)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{font:400 14px/1 inherit;font-family:inherit;color:inherit;background:none;border:0;border-radius:999px;min-height:38px;padding:0 12px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#f4f4f4;color:#2e2e2e}
+.closed .lang{flex-direction:column}
+.closed .lang button{padding:0 8px;font-size:13px}
+.pbody{flex:1;overflow-y:auto;padding:22px 26px 26px;display:flex;flex-direction:column;gap:20px}
+.closed .pbody{display:none}
+.mini{display:none;flex:1;flex-direction:column;align-items:center;gap:14px;padding-top:18px}
+.closed .mini{display:flex}
+.mini .av{width:48px;height:48px}
+.mini span{writing-mode:vertical-rl;font-family:var(--serif);font-size:15px;letter-spacing:.2em;color:var(--mute)}
+.av{width:112px;height:112px;border-radius:50%;flex:none;border:1px solid #555}
+.por{display:block;flex:none;width:min(100%,230px);aspect-ratio:4/5;height:auto;margin:-6px auto -18px}
+.pbody>*{flex-shrink:0}
+.pbody h1{font-size:clamp(34px,3.2vw,44px)}
+.kana{display:block;font-size:14px;font-weight:500;color:var(--mute);margin-bottom:6px}
+.role{color:var(--mute);margin-top:10px;font-size:15px}
+.pbody p{margin:0;font-size:15px;color:#d6d6d6}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.facts div{border-top:1px solid #f4f4f4;padding-top:8px}
+.facts b{display:block;font-family:var(--serif);font-size:26px;font-weight:500;line-height:1.15}
+.facts span{font-size:13px;color:var(--mute);line-height:1.3;display:block}
+.skills{display:flex;flex-wrap:wrap;gap:6px}
+.skills span{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:#d6d6d6}
+.cl{display:grid;gap:8px;margin-top:auto}
+.blk h4{margin:0 0 6px;font-family:var(--serif);font-weight:500;font-size:19px}
+.blk ul{list-style:none;margin:0;padding:0}
+.blk li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:#e6e6e6}
+.blk small{color:var(--mute);text-align:right;flex:none;max-width:55%}
+.cl a{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:400;font-size:15px}
+.cl a:hover{background:#f4f4f4;color:#2e2e2e;border-color:#f4f4f4}
+.cl small{color:var(--mute);font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sample{font-size:13px;color:var(--mute)}
+@media(max-width:820px){
+ .app,.app.closed{grid-template-columns:1fr}
+ aside{position:sticky;height:auto;max-height:100dvh;z-index:5;border-right:0;border-bottom:1px solid var(--line)}
+ .top{padding:10px 14px}
+ .closed .top{flex-direction:row;padding:10px 14px}
+ .closed .lang{flex-direction:row}
+ .closed .mini{display:none}
+ .tog svg{transform:rotate(90deg)}
+ .closed .tog svg{transform:rotate(-90deg)}
+ .pbody{padding:6px 20px 22px}
+ .mhead{display:flex!important}
+ .closed .mhead{display:flex!important}
+}
+.mhead{display:none;align-items:center;gap:10px;font-family:var(--serif);font-size:19px;margin-right:auto}
+.mhead svg{width:36px;height:36px}
+</style>
+
+<div class="app" id="app">
+<aside id="side" aria-label="Profile">
+  <div class="top">
+    <div class="mhead"><span class="ja">何 雯嘉</span><span class="en">Wenjia He</span></div>
+    <button class="tog" id="tog" type="button" aria-expanded="true" aria-controls="pbody" title="Collapse / 収納">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="lang" role="group" aria-label="Language / 言語">
+      <button id="btn-ja" type="button" data-l="ja">日本語</button>
+      <button id="btn-en" type="button" data-l="en">EN</button>
+    </div>
+  </div>
+  <div class="mini" aria-hidden="true">
+    <span>WENJIA HE</span>
+  </div>
+  <div class="pbody" id="pbody">
+    <div>
+      <h1><span class="kana ja">か ぶんか</span><span class="ja">何 雯嘉</span><span class="en">Wenjia He</span></h1>
+      <div class="role"><span class="ja">ソリューションエンジニア／東京</span><span class="en">Solution engineer, Tokyo</span></div>
+    </div>
+    <p class="ja">中国・広東省で日本語を学び、小売の管理業務と日本語教育に携わったのち来日。一橋大学大学院を修了後、2025 年からエンジニアとして Salesforce 移行、生成 AI を使った業務改善、SAP データ移行に取り組んでいます。言葉とシステムの両方から、現場の手間を減らす仕組みづくりが得意です。</p>
+    <p class="en">I studied Japanese in Guangdong, China, and worked in retail management and Japanese teaching before moving to Japan. After graduate school at Hitotsubashi University, I've worked as an engineer since 2025 on Salesforce migration, generative-AI tools and SAP data migration. I like building systems that take work off people's hands, across both languages and code.</p>
+    <div class="facts">
+      <div><b>4</b><span class="ja">言語</span><span class="en">languages</span></div>
+      <div><b>5</b><span class="ja">IT 資格</span><span class="en">IT certifications</span></div>
+      <div><b>N1</b><span class="ja">日本語能力試験</span><span class="en">JLPT</span></div>
+    </div>
+    <div class="skills"><span>Salesforce (Apex)</span><span>AWS</span><span>Amazon Bedrock</span><span>LLM / RAG</span><span>Python (FastAPI)</span><span>React</span><span>PostgreSQL</span><span>Docker</span></div>
+    <div class="blk">
+      <h4><span class="ja">資格</span><span class="en">Certifications</span></h4>
+      <ul>
+        <li>AWS Solutions Architect – Associate<small>2026.11</small></li>
+        <li>AWS Cloud Practitioner<small>2026.10</small></li>
+        <li>AWS AI Practitioner<small>2026.9</small></li>
+        <li><span class="ja">基本情報技術者試験</span><span class="en">Fundamental IT Engineer Exam</span><small>2026.8</small></li>
+        <li><span class="ja">IT パスポート試験</span><span class="en">IT Passport Exam</span><small>2025.3</small></li>
+        <li><span class="ja">日本語能力試験 N1</span><span class="en">JLPT N1</span><small>2016.12</small></li>
+      </ul>
+    </div>
+    <div class="blk">
+      <h4><span class="ja">語学</span><span class="en">Languages</span></h4>
+      <ul>
+        <li><span class="ja">中国語（普通話）</span><span class="en">Mandarin Chinese</span><small><span class="ja">ネイティブ</span><span class="en">native</span></small></li>
+        <li><span class="ja">広東語</span><span class="en">Cantonese</span><small><span class="ja">ネイティブ</span><span class="en">native</span></small></li>
+        <li><span class="ja">日本語</span><span class="en">Japanese</span><small><span class="ja">ビジネス（N1）</span><span class="en">business level, JLPT N1</span></small></li>
+        <li><span class="ja">英語</span><span class="en">English</span><small><span class="ja">日常会話（TOEIC 670）</span><span class="en">conversational, TOEIC 670</span></small></li>
+      </ul>
+    </div>
+    <div class="cl">
+      <a href="mailto:koto12300@gmail.com"><span class="ja">メール</span><span class="en">Email</span><small>koto12300@gmail.com</small></a>
+      <a href="https://github.com/IrisHe1">GitHub<small>@IrisHe1</small></a>
+    </div>
+  </div>
+</aside>
+
+<style>
+main{padding:clamp(28px,5vw,72px) max(5vw,16px) 80px}
+.inner{max-width:860px}
+.lead{font-size:clamp(38px,5vw,58px);line-height:1.08}
+.sub{color:var(--mute);margin:14px 0 0;font-size:17px;max-width:34em}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 8px}
+.jump a{text-decoration:none;font-weight:400;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);min-height:40px;display:inline-flex;align-items:center}
+.jump a:hover,.jump a.on{background:#111;color:#fff;border-color:#111}
+.tl{position:relative;margin-top:36px}
+.tl::before{content:"";position:absolute;left:11px;top:8px;bottom:0;width:1px;background:#111}
+.era{position:relative;padding-left:46px;padding-bottom:56px;scroll-margin-top:24px}
+.era::before{content:"";position:absolute;left:5px;top:9px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:1px solid #111}
+.era.now::before{background:#111;box-shadow:0 0 0 5px var(--bg),0 0 0 6px #111}
+.yr{font-size:14px;letter-spacing:.04em;color:var(--mute)}
+.era h2{font-size:clamp(28px,3.2vw,38px);margin-top:6px}
+.org{color:var(--mute);margin-top:6px;font-weight:500}
+.era > p{margin:14px 0 0;max-width:40em;font-size:16.5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 28px;margin-top:20px;max-width:640px}
+.kpis div{border-top:1px solid #111;padding-top:8px}
+.kpis b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(26px,2.6vw,32px);line-height:1.15}
+.kpis div>span{font-size:14px;color:var(--mute)}
+.era ul.pts{margin:12px 0 0;padding-left:1.1em;color:#333}
+/* 各時期の個別デザインはここに書けます / per-period styles: #p2025{} #p2023{} #p2021b{} #p2019{} #p2016{} #p2012{} */
+.era ul.pts li{margin:4px 0}
+.works{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px}
+.w{background:#fffdf8;border:1px solid var(--line);border-radius:4px;overflow:hidden;transition:border-color .2s}
+.w:hover{border-color:#111}
+.w .art{aspect-ratio:16/9;display:grid;place-items:center;border-bottom:1px solid var(--line)}
+.w .art svg{width:44%;height:auto}
+.works.wide{grid-template-columns:1fr}
+.wide .w{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center}
+.wide .w .art{aspect-ratio:16/9;border-bottom:0;border-right:1px solid var(--line);padding:8px}
+.wide .w .art svg{width:100%;height:auto}
+.wide .w .b{padding:20px 22px}
+@media(max-width:760px){.wide .w{grid-template-columns:1fr}.wide .w .art{border-right:0;border-bottom:1px solid var(--line)}}
+.anim *{transform-box:fill-box}
+.anim .gear{transform-origin:center;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.anim .blk{opacity:.15;animation:blk 7.2s infinite both}
+.anim .r0{animation-delay:0.90s}
+.anim .r1{animation-delay:1.45s}
+.anim .r2{animation-delay:2.00s}
+.anim .r3{animation-delay:2.55s}
+.anim .r4{animation-delay:3.10s}
+.anim .r5{animation-delay:3.65s}
+@keyframes blk{0%{opacity:.15}6%,70%{opacity:1}85%,100%{opacity:.15}}
+.anim .doc{animation:doc 8s infinite both}
+@keyframes doc{0%{opacity:0;transform:translateY(-26px)}10%,90%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
+.anim .scan{opacity:0;animation:scan 8s infinite both}
+@keyframes scan{0%,12%{opacity:0;transform:translateY(0)}14%{opacity:1}32%{opacity:1;transform:translateY(88px)}35%,100%{opacity:0;transform:translateY(88px)}}
+.anim .chip{transform-origin:center;animation:chip 8s infinite both}
+@keyframes chip{0%,33%{transform:none}37%{transform:scale(1.15)}41%,100%{transform:none}}
+.anim .fl{transform-origin:left center;animation:fl 8s infinite both}
+.anim .f0{animation-name:fl0}
+@keyframes fl0{0%,40%{transform:scaleX(0);opacity:1}45%,90%{transform:scaleX(1);opacity:1}97%,100%{transform:scaleX(1);opacity:0}}
+.anim .f1{animation-name:fl1}
+@keyframes fl1{0%,46%{transform:scaleX(0);opacity:1}51%,90%{transform:scaleX(1);opacity:1}97%,100%{transform:scaleX(1);opacity:0}}
+.anim .f2{animation-name:fl2}
+@keyframes fl2{0%,52%{transform:scaleX(0);opacity:1}57%,90%{transform:scaleX(1);opacity:1}97%,100%{transform:scaleX(1);opacity:0}}
+.anim .f3{animation-name:fl3}
+@keyframes fl3{0%,58%{transform:scaleX(0);opacity:1}63%,90%{transform:scaleX(1);opacity:1}97%,100%{transform:scaleX(1);opacity:0}}
+.anim .f4{animation-name:fl4}
+@keyframes fl4{0%,64%{transform:scaleX(0);opacity:1}69%,90%{transform:scaleX(1);opacity:1}97%,100%{transform:scaleX(1);opacity:0}}
+.anim .f5{animation-name:fl5}
+@keyframes fl5{0%,70%{transform:scaleX(0);opacity:1}75%,90%{transform:scaleX(1);opacity:1}97%,100%{transform:scaleX(1);opacity:0}}
+.anim .badge{animation:badge 8s infinite both}
+@keyframes badge{0%,78%{opacity:0}82%,90%{opacity:1}97%,100%{opacity:0}}
+.anim .sel{animation:sel 9s infinite both}
+@keyframes sel{0%,30%{transform:translateY(0)}33%,63%{transform:translateY(36px)}66%,96%{transform:translateY(72px)}100%{transform:translateY(0)}}
+.anim .det{animation:det 9s infinite both}
+@keyframes det{0%,1%{opacity:.1}6%,30%{opacity:1}32%{opacity:.1}38%,63%{opacity:1}65%{opacity:.1}71%,96%{opacity:1}100%{opacity:.1}}
+.anim .cur{animation:cur 9s infinite both}
+@keyframes cur{0%{transform:translate(150px,150px)}8%,30%{transform:translate(92px,68px)}40%,63%{transform:translate(92px,104px)}73%,96%{transform:translate(92px,140px)}100%{transform:translate(150px,150px)}}
+.anim .bar{transform-origin:bottom center;animation:bar 9s infinite both}
+.anim .b1{animation-delay:.2s}.anim .b2{animation-delay:.4s}.anim .b3{animation-delay:.6s}
+@keyframes bar{0%{transform:scaleY(0)}12%,88%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+.anim .ring{stroke-dasharray:50;animation:ring 9s infinite both}
+@keyframes ring{0%{stroke-dashoffset:50}20%,88%{stroke-dashoffset:12}100%{stroke-dashoffset:50}}
+
+.w .b{padding:14px 16px 16px}
+.w .tag{font-size:13px;color:var(--mute)}
+.w h3{font-family:var(--serif);font-size:21px;font-weight:500;margin:4px 0}
+.w p{margin:0;font-size:14.5px;color:var(--mute);line-height:1.55}
+footer{color:var(--mute);font-size:14px;padding-left:46px}
+</style>
+<main id="main">
+  <div class="inner">
+    <div class="lead"><span class="ja">これまでの歩み</span><span class="en">What I've been doing</span></div>
+    <p class="sub"><span class="ja">新しい順に並べています。エンジニアになってからの案件もあわせてご覧ください。</span><span class="en">Newest first, including the projects I've worked on as an engineer.</span></p>
+    <nav class="jump" id="jump" aria-label="Periods"><a href="#p2025">2025</a><a href="#p2023">2023</a><a href="#p2021b">2021</a><a href="#p2019">2019</a><a href="#p2016">2016</a><a href="#p2012">2012</a></nav>
+    <div class="tl" id="tl">
+      <!-- ===== 2025.4 — : Associate Solution Engineer ===== -->
+      <section class="era now" id="p2025">
+        <div class="yr">2025.4 — · <span class="ja">現在</span><span class="en">now</span></div>
+        <h2><span class="ja">アソシエートソリューションエンジニア</span><span class="en">Associate Solution Engineer</span></h2>
+        <div class="org"><span class="ja">INTLOOP 株式会社／東京</span><span class="en">INTLOOP Inc., Tokyo</span></div>
+        <p><span class="ja">SE として入社。Salesforce 移行、生成 AI による業務改善、SAP データ移行など、要件整理から設計・テスト・保守まで幅広く担当しています。</span><span class="en">Joined as a systems engineer. I work across requirements, design, testing and maintenance, on Salesforce migration, generative-AI tooling and SAP data migration.</span></p>
+        <div class="kpis">
+          <div><b><span class="ja">5–20分 → 3分以内</span><span class="en">5–20 min → under 3</span></b><span><span class="ja">人材登録 1 件あたりの作業時間</span><span class="en">time to register one candidate</span></span></div>
+          <div><b><span class="ja">約 250</span><span class="en">about 250</span></b><span><span class="ja">AI が自動入力する項目数</span><span class="en">fields the AI fills in automatically</span></span></div>
+        </div>
+        <ul class="pts">
+          <li><span class="ja">入社研修（2025.6–9）：Linux・Docker での Web サイト構築、要件定義、Salesforce（Trailhead）</span><span class="en">Training (Jun–Sep 2025): websites on Linux and Docker, requirements definition, Salesforce via Trailhead</span></li>
+        </ul>
+        <div class="works wide">
+          <article class="w">
+            <div class="art"><svg class="anim" viewBox="0 0 320 180" fill="none" stroke="#111" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Data moving from a legacy system through mapping into S/4HANA Cloud FI and CO">
+  <rect x="14" y="40" width="72" height="116" rx="4"/>
+  <path d="M14 56h72" stroke-width=".7"/>
+  <text class="ja" x="50" y="51" font-size="8.5" text-anchor="middle" font-family="Outfit,Zen Kaku Gothic New,sans-serif" fill="#111" stroke="none" >旧システム</text><text class="en" x="50" y="51" font-size="8.5" text-anchor="middle" font-family="Outfit,Zen Kaku Gothic New,sans-serif" fill="#111" stroke="none" >Legacy</text>
+  <path d="M24 68h50" stroke-width=".7"/><path d="M24 82h50" stroke-width=".7"/><path d="M24 96h50" stroke-width=".7"/><path d="M24 110h50" stroke-width=".7"/><path d="M24 124h50" stroke-width=".7"/><path d="M24 138h50" stroke-width=".7"/>
+  <path d="M86 82C112 82 120 98 142 98" stroke-dasharray="2 3" stroke-width=".7"/>
+  <path d="M178 98C196 98 198 72 214 72" stroke-dasharray="2 3" stroke-width=".7"/>
+  <path d="M178 98C196 98 198 136 214 136" stroke-dasharray="2 3" stroke-width=".7"/>
+  <g class="gear"><circle cx="160" cy="98" r="15" stroke-width="5" stroke-dasharray="3.6 3.6"/><circle cx="160" cy="98" r="10"/><circle cx="160" cy="98" r="3"/></g>
+  <text class="ja" x="160" y="132" font-size="8.5" text-anchor="middle" font-family="Outfit,Zen Kaku Gothic New,sans-serif" fill="#111" stroke="none" >マッピング</text><text class="en" x="160" y="132" font-size="8.5" text-anchor="middle" font-family="Outfit,Zen Kaku Gothic New,sans-serif" fill="#111" stroke="none" >Mapping</text>
+  <rect x="214" y="22" width="94" height="144" rx="4"/>
+  <text x="261" y="34" font-size="8.5" text-anchor="middle" font-family="Outfit,Zen Kaku Gothic New,sans-serif" fill="#111" stroke="none">S/4HANA Cloud</text>
+  <rect x="220" y="42" width="82" height="52" rx="3" stroke-width=".8"/>
+  <text x="226" y="54" font-size="9" font-family="Outfit,Zen Kaku Gothic New,sans-serif" font-weight="500" fill="#111" stroke="none">FI</text>
+  <text class="ja" x="244" y="54" font-size="6.5" text-anchor="start" font-family="Outfit,Zen Kaku Gothic New,sans-serif" fill="#111" stroke="none" >元帳・債権債務</text><text class="en" x="244" y="54" font-size="6.5" text-anchor="start" font-family="Outfit,Zen Kaku Gothic New,sans-serif" fill="#111" stroke="none" >GL · AP / AR</text>
+  <rect x="220" y="106" width="82" height="52" rx="3" stroke-width=".8"/>
+  <text x="226" y="118" font-size="9" font-family="Outfit,Zen Kaku Gothic New,sans-serif" font-weight="500" fill="#111" stroke="none">CO</text>
+  <text class="ja" x="244" y="118" font-size="6.5" text-anchor="start" font-family="Outfit,Zen Kaku Gothic New,sans-serif" fill="#111" stroke="none" >原価・利益センタ</text><text class="en" x="244" y="118" font-size="6.5" text-anchor="start" font-family="Outfit,Zen Kaku Gothic New,sans-serif" fill="#111" stroke="none" >Cost · profit centres</text>
+  <g fill="#111" stroke="none"><rect class="blk r0" x="226" y="62" width="60" height="5" rx="1"/><rect class="blk r1" x="226" y="72" width="52" height="5" rx="1"/><rect class="blk r2" x="226" y="82" width="44" height="5" rx="1"/><rect class="blk r3" x="226" y="126" width="56" height="5" rx="1"/><rect class="blk r4" x="226" y="136" width="46" height="5" rx="1"/><rect class="blk r5" x="226" y="146" width="36" height="5" rx="1"/></g>
+  <rect width="7" height="5" x="-3.5" y="-2.5" rx="1" fill="#111" stroke="none"><animateMotion dur="2.4s" begin="0s" repeatCount="indefinite" path="M86 82C112 82 120 98 142 98"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="2.4s" begin="0s" repeatCount="indefinite"/></rect><rect width="7" height="5" x="-3.5" y="-2.5" rx="1" fill="#111" stroke="none"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M86 82C112 82 120 98 142 98"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="2.4s" begin="1.2s" repeatCount="indefinite"/></rect><rect width="7" height="5" x="-3.5" y="-2.5" rx="1" fill="#111" stroke="none"><animateMotion dur="2.4s" begin="0.9s" repeatCount="indefinite" path="M178 98C196 98 198 72 214 72"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="2.4s" begin="0.9s" repeatCount="indefinite"/></rect><rect width="7" height="5" x="-3.5" y="-2.5" rx="1" fill="#111" stroke="none"><animateMotion dur="2.4s" begin="1.5s" repeatCount="indefinite" path="M178 98C196 98 198 136 214 136"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="2.4s" begin="1.5s" repeatCount="indefinite"/></rect><rect width="7" height="5" x="-3.5" y="-2.5" rx="1" fill="#111" stroke="none"><animateMotion dur="2.4s" begin="2.1s" repeatCount="indefinite" path="M178 98C196 98 198 72 214 72"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="2.4s" begin="2.1s" repeatCount="indefinite"/></rect><rect width="7" height="5" x="-3.5" y="-2.5" rx="1" fill="#111" stroke="none"><animateMotion dur="2.4s" begin="2.7s" repeatCount="indefinite" path="M178 98C196 98 198 136 214 136"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="2.4s" begin="2.7s" repeatCount="indefinite"/></rect>
+</svg></div>
+            <div class="b">
+              <div class="tag"><span class="ja">2026.10 — 現在</span><span class="en">Oct 2026 — now</span></div>
+              <h3><span class="ja">社内 SAP 案件</span><span class="en">In-house SAP project</span></h3>
+              <p><span class="ja">データ移行のサポート、各種マニュアルの作成、リリース後の環境設定。</span><span class="en">Supporting data migration, writing manuals and configuring environments after release.</span></p>
+            </div>
+          </article>
+          <article class="w">
+            <div class="art"><svg class="anim" viewBox="0 0 320 180" fill="none" stroke="#111" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A résumé is uploaded, read by AI and its fields fill the registration form">
+  <rect x="14" y="30" width="100" height="128" rx="6" stroke-dasharray="4 4" stroke="#9a958c"/>
+  <text class="ja" x="64" y="152" font-size="7.5" text-anchor="middle" font-family="Outfit,Zen Kaku Gothic New,sans-serif" fill="#111" stroke="none" >履歴書をアップロード</text><text class="en" x="64" y="152" font-size="7.5" text-anchor="middle" font-family="Outfit,Zen Kaku Gothic New,sans-serif" fill="#111" stroke="none" >Upload résumé</text>
+  <g class="doc">
+    <path d="M36 42h42l12 12v80H36Z" fill="#fffdf8"/><path d="M78 42v12h12"/>
+    <circle cx="50" cy="60" r="7" stroke-width=".8"/>
+    <path d="M62 56h18M62 63h12M44 78h38M44 86h38M44 94h30M44 106h38M44 114h24M44 122h34" stroke-width=".7"/>
+  </g>
+  <path class="scan" d="M32 44h62" stroke-width="1.6"/>
+  <path d="M120 96h22" stroke-width=".8"/><path d="M138 92l4 4-4 4" stroke-width=".8"/>
+  <g class="chip"><rect x="146" y="84" width="34" height="24" rx="12"/><text x="163" y="100" font-size="10" text-anchor="middle" font-family="Outfit,Zen Kaku Gothic New,sans-serif" font-weight="500" fill="#111" stroke="none">AI</text></g>
+  <path d="M184 96h10" stroke-width=".8"/><path d="M190 92l4 4-4 4" stroke-width=".8"/>
+  <rect x="198" y="22" width="106" height="140" rx="4" fill="#fffdf8"/>
+  <path d="M198 36h106" stroke-width=".7"/>
+  <text class="ja" x="204" y="32" font-size="7.5" text-anchor="start" font-family="Outfit,Zen Kaku Gothic New,sans-serif" fill="#111" stroke="none" >人材登録フォーム</text><text class="en" x="204" y="32" font-size="7.5" text-anchor="start" font-family="Outfit,Zen Kaku Gothic New,sans-serif" fill="#111" stroke="none" >Registration form</text>
+  <path d="M204 51h14" stroke-width=".7"/><rect x="224" y="46" width="72" height="10" rx="2" stroke-width=".7"/><rect class="fl f0" x="227" y="49" width="56" height="4" rx="1" fill="#111" stroke="none"/><path d="M204 68h14" stroke-width=".7"/><rect x="224" y="63" width="72" height="10" rx="2" stroke-width=".7"/><rect class="fl f1" x="227" y="66" width="40" height="4" rx="1" fill="#111" stroke="none"/><path d="M204 85h14" stroke-width=".7"/><rect x="224" y="80" width="72" height="10" rx="2" stroke-width=".7"/><rect class="fl f2" x="227" y="83" width="62" height="4" rx="1" fill="#111" stroke="none"/><path d="M204 102h14" stroke-width=".7"/><rect x="224" y="97" width="72" height="10" rx="2" stroke-width=".7"/><rect class="fl f3" x="227" y="100" width="48" height="4" rx="1" fill="#111" stroke="none"/><path d="M204 119h14" stroke-width=".7"/><rect x="224" y="114" width="72" height="10" rx="2" stroke-width=".7"/><rect class="fl f4" x="227" y="117" width="58" height="4" rx="1" fill="#111" stroke="none"/><path d="M204 136h14" stroke-width=".7"/><rect x="224" y="131" width="72" height="10" rx="2" stroke-width=".7"/><rect class="fl f5" x="227" y="134" width="36" height="4" rx="1" fill="#111" stroke="none"/>
+  <g class="badge"><text class="ja" x="251" y="155" font-size="7.5" text-anchor="middle" font-family="Outfit,Zen Kaku Gothic New,sans-serif" fill="#111" stroke="none" >約250項目を自動入力</text><text class="en" x="251" y="155" font-size="7.5" text-anchor="middle" font-family="Outfit,Zen Kaku Gothic New,sans-serif" fill="#111" stroke="none" >About 250 fields filled</text></g>
+</svg></div>
+            <div class="b">
+              <div class="tag"><span class="ja">2026.6 — 2026.9</span><span class="en">Jun — Sep 2026</span></div>
+              <h3><span class="ja">AI 補助入力機能の開発</span><span class="en">AI-assisted form filling</span></h3>
+              <p><span class="ja">人材登録システムに、アップロード文書から約 250 項目を自動入力する機能を提案し、技術選定から実装まで一人で開発。AWS Bedrock（Claude Haiku）、Python（FastAPI）。</span><span class="en">Proposed and built, on my own, a feature that reads uploaded documents and fills about 250 fields of a staffing registration system. AWS Bedrock (Claude Haiku), Python (FastAPI).</span></p>
+            </div>
+          </article>
+          <article class="w">
+            <div class="art"><svg class="anim" viewBox="0 0 320 180" fill="none" stroke="#111" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sketch of a service console home page with a case list, case details and a chart">
+  <rect x="10" y="10" width="300" height="160" rx="5" fill="#fffdf8"/>
+  <path d="M10 26h300" stroke-width=".8"/>
+  <circle cx="20" cy="18" r="2" stroke-width=".7"/><circle cx="28" cy="18" r="2" stroke-width=".7"/><circle cx="36" cy="18" r="2" stroke-width=".7"/>
+  <rect x="120" y="13" width="90" height="10" rx="5" stroke-width=".7"/><circle cx="127" cy="18" r="2.2" stroke-width=".6"/><path d="M128.6 19.6l1.6 1.6" stroke-width=".6"/>
+  <g font-size="7" font-family="Outfit,Zen Kaku Gothic New,sans-serif" fill="#111" stroke="none"><text x="20" y="40" font-weight="500">Service Console</text><text x="104" y="40">Home</text><text x="132" y="40">Cases</text><text x="160" y="40">Contacts</text><text x="196" y="40">Reports</text></g>
+  <path d="M132 43h20" stroke-width="1.4"/>
+  <path d="M10 48h300" stroke-width=".6"/>
+  <rect x="18" y="54" width="92" height="108" rx="3" stroke-width=".8"/>
+  <rect class="sel" x="21" y="58" width="86" height="16" rx="2" fill="#ece7dc" stroke="none"/>
+  <rect x="26" y="62" width="8" height="8" rx="1.5" stroke-width=".7"/><path d="M40 64h50M40 69h30" stroke-width=".6"/><rect x="26" y="80" width="8" height="8" rx="1.5" stroke-width=".7"/><path d="M40 82h40M40 87h36" stroke-width=".6"/><rect x="26" y="98" width="8" height="8" rx="1.5" stroke-width=".7"/><path d="M40 100h54M40 105h24" stroke-width=".6"/><rect x="26" y="116" width="8" height="8" rx="1.5" stroke-width=".7"/><path d="M40 118h36M40 123h40" stroke-width=".6"/><rect x="26" y="134" width="8" height="8" rx="1.5" stroke-width=".7"/><path d="M40 136h46M40 141h28" stroke-width=".6"/>
+  <rect x="118" y="54" width="110" height="108" rx="3" stroke-width=".8"/>
+  <g class="det">
+    <path d="M126 66h52" stroke-width="1.4"/><path d="M126 74h34" stroke-width=".6"/>
+    <rect x="126" y="82" width="28" height="9" rx="4.5" stroke-width=".7"/><rect x="158" y="82" width="28" height="9" rx="4.5" stroke-width=".7"/>
+    <path d="M126 102h40M172 102h48M126 112h44M172 112h36M126 122h36M172 122h44" stroke-width=".6"/>
+    <rect x="126" y="132" width="94" height="22" rx="2" stroke-width=".6"/><path d="M131 140h60M131 147h40" stroke-width=".5"/>
+  </g>
+  <rect x="236" y="54" width="66" height="108" rx="3" stroke-width=".8"/>
+  <path d="M242 64h30" stroke-width=".9"/>
+  <path d="M242 132h56" stroke-width=".6"/>
+  <rect class="bar b0" x="244" y="114" width="8" height="18" fill="#111" stroke="none"/><rect class="bar b1" x="257" y="102" width="8" height="30" fill="#111" stroke="none"/><rect class="bar b2" x="270" y="110" width="8" height="22" fill="#111" stroke="none"/><rect class="bar b3" x="283" y="94" width="8" height="38" fill="#111" stroke="none"/>
+  <circle cx="269" cy="148" r="8" stroke-width=".6"/><path class="ring" d="M269 140a8 8 0 1 1 -7.6 10.5" stroke-width="2"/>
+  <path class="cur" d="M0 0l0 11 3-3 2.5 5 2-1-2.5-5 4 0Z" fill="#fff" stroke-width=".8"/>
+</svg></div>
+            <div class="b">
+              <div class="tag"><span class="ja">2025.10 — 2026.5</span><span class="en">Oct 2025 — May 2026</span></div>
+              <h3><span class="ja">コールセンターシステム Salesforce 移行</span><span class="en">Call-centre Salesforce migration</span></h3>
+              <p><span class="ja">80 人月規模の案件に結合テストから参画。結合・総合テスト、設計書・仕様書の作成、リリース前後の障害調査と修正。</span><span class="en">Joined an 80 person-month project at integration testing: system tests, design and spec documents, and fixing issues before and after release.</span></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== 2023.4 — 2025.3 : Hitotsubashi University ===== -->
+      <section class="era" id="p2023">
+        <div class="yr">2023.4 — 2025.3</div>
+        <h2><span class="ja">一橋大学大学院</span><span class="en">Hitotsubashi University</span></h2>
+        <div class="org"><span class="ja">言語社会研究科 言語社会専攻 修了</span><span class="en">Graduate School of Language and Society, completed</span></div>
+        <p><span class="ja">言語社会専攻で学び、2025 年 3 月に修了。同じ月に IT パスポート試験に合格し、エンジニアの道へ進みました。</span><span class="en">Studied in the Language and Society programme and completed it in March 2025, the same month I passed the IT Passport exam and turned towards engineering.</span></p>
+      </section>
+
+      <!-- ===== 2021.7 — 2023.3 : KCP International Language Institute ===== -->
+      <section class="era" id="p2021b">
+        <div class="yr">2021.7 — 2023.3</div>
+        <h2><span class="ja">KCP 地球人外国語学校</span><span class="en">KCP International Language Institute</span></h2>
+        <div class="org"><span class="ja">日本語研修課程 修了</span><span class="en">Japanese language programme, completed</span></div>
+        <p><span class="ja">来日して日本語研修課程で学び、大学院へ進学しました。</span><span class="en">Came to Japan, completed the Japanese language programme and went on to graduate school.</span></p>
+      </section>
+
+      <!-- ===== 2019.8 — 2021.7 : Japanese teacher ===== -->
+      <section class="era" id="p2019">
+        <div class="yr">2019.8 — 2021.7</div>
+        <h2><span class="ja">日本語教師</span><span class="en">Japanese teacher</span></h2>
+        <div class="org"><span class="ja">学朗教育株式会社 教育部門</span><span class="en">Xuelang Education, teaching department</span></div>
+        <p><span class="ja">教育計画と教材・指導資料の作成、学生一人ひとりの弱点分析と指導を担当しました。</span><span class="en">Planned lessons and wrote teaching materials, and analysed each student's weak points to coach them.</span></p>
+        <div class="kpis">
+          <div><b><span class="ja">1 位 × 2 年</span><span class="en">No. 1, two years</span></b><span><span class="ja">部門内 KPI 達成率（2019・2020 年）</span><span class="en">department KPI ranking, 2019 and 2020</span></span></div>
+          <div><b><span class="ja">100%</span><span class="en">100%</span></b><span><span class="ja">担当クラスで平均 90/150 点以上を達成</span><span class="en">of my classes averaged 90/150 or more</span></span></div>
+        </div>
+        <ul class="pts">
+          <li><span class="ja">毎学期の成績・表現力・教育成果の記録管理</span><span class="en">Kept records of grades, expression skills and outcomes every term</span></li>
+          <li><span class="ja">教育 KPI 達成に向けた授業改善と学習サポート</span><span class="en">Improved lessons and supported study to meet teaching KPIs</span></li>
+        </ul>
+      </section>
+
+      <!-- ===== 2016.8 — 2019.7 : Assistant, General Manager's Office ===== -->
+      <section class="era" id="p2016">
+        <div class="yr">2016.8 — 2019.7</div>
+        <h2><span class="ja">総経理室 アシスタント</span><span class="en">Assistant, General Manager's Office</span></h2>
+        <div class="org"><span class="ja">イオンモール株式会社（中国・佛山）</span><span class="en">AEON Mall, Foshan, China</span></div>
+        <p><span class="ja">会議・イベント資料や週報・月報の作成と翻訳、朝会や店舗会議の司会と議事録を担当。総経理の中国での生活サポートも行いました。</span><span class="en">Prepared and translated meeting and event materials and weekly and monthly reports, chaired meetings and took minutes, and helped the general manager with life in China.</span></p>
+        <div class="kpis">
+          <div><b><span class="ja">76% → 83%</span><span class="en">76% → 83%</span></b><span><span class="ja">モール環境・管理に関する満足度</span><span class="en">satisfaction with the mall and its management</span></span></div>
+        </div>
+      </section>
+
+      <!-- ===== 2012.9 — 2016.6 : Zhongkai University of Agriculture and Engineering ===== -->
+      <section class="era" id="p2012">
+        <div class="yr">2012.9 — 2016.6</div>
+        <h2><span class="ja">仲凱農工程大学</span><span class="en">Zhongkai University of Agriculture and Engineering</span></h2>
+        <div class="org"><span class="ja">外国語学院 日本語専攻 卒業／中国・広東省</span><span class="en">Japanese, School of Foreign Languages, Guangdong, China</span></div>
+        <p><span class="ja">日本語を専攻。2016 年 12 月に日本語能力試験 N1 に合格しました。</span><span class="en">Majored in Japanese, and passed JLPT N1 in December 2016.</span></p>
+      </section>
+    </div>
+    <footer>© 2026 何 雯嘉 Wenjia He</footer>
+  </div>
+</main>
+</div>
+
+<script>
+{
+
+
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('svg.anim').forEach(v=>{try{v.pauseAnimations()}catch(e){}});
+const app=document.getElementById('app'),tog=document.getElementById('tog');
+const setOpen=(open,save)=>{app.classList.toggle('closed',!open);tog.setAttribute('aria-expanded',open);if(save){try{localStorage.setItem('side',open?'1':'0')}catch(e){}}};
+tog.addEventListener('click',()=>setOpen(app.classList.contains('closed'),true));
+let sv=null;try{sv=localStorage.getItem('side')}catch(e){}
+setOpen(sv?sv==='1':!matchMedia('(max-width:820px)').matches,false);
+
+const root=document.documentElement,btns=[...document.querySelectorAll('.lang button')];
+const set=(l,save)=>{root.lang=l;btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));document.title=l==='ja'?'何 雯嘉 | Wenjia He':'Wenjia He | 何 雯嘉';if(save){try{localStorage.setItem('lang',l)}catch(e){}}};
+btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.l,true)));
+let st='';try{st=localStorage.getItem('lang')||''}catch(e){}
+if(location.hash==='#en'||location.hash==='#ja')st=location.hash.slice(1);
+if(!st)st=(navigator.language||'ja').toLowerCase().startsWith('ja')?'ja':'en';
+set(st,false);
+
+const links=[...document.querySelectorAll('#jump a')];
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))})},{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('.era').forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>
