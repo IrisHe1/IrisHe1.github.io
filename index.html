@@ -47,7 +47,7 @@ aside{--mute:#a8a8a8;--line:#4a4a4a}
 .closed .mini{display:flex}
 .mini .av{width:48px;height:48px}
 .mini span{writing-mode:vertical-rl;font-family:var(--serif);font-size:15px;letter-spacing:.2em;color:var(--mute)}
-.av{width:112px;height:112px;border-radius:50%;flex:none;border:1px solid #555}
+.av{width:120px;height:120px;border-radius:50%;flex:none;object-fit:cover;display:block;border:1px solid #555}
 .por{display:block;flex:none;width:min(100%,230px);aspect-ratio:4/5;height:auto;margin:-6px auto -18px}
 .pbody>*{flex-shrink:0}
 .pbody h1{font-size:clamp(34px,3.2vw,44px)}
@@ -83,13 +83,13 @@ aside{--mute:#a8a8a8;--line:#4a4a4a}
  .closed .mhead{display:flex!important}
 }
 .mhead{display:none;align-items:center;gap:10px;font-family:var(--serif);font-size:19px;margin-right:auto}
-.mhead svg{width:36px;height:36px}
+.mhead .av{width:36px;height:36px}
 </style>
 
 <div class="app" id="app">
 <aside id="side" aria-label="Profile">
   <div class="top">
-    <div class="mhead"><span class="ja">何 雯嘉</span><span class="en">Wenjia He</span></div>
+    <div class="mhead"><img class="av" src="photo.jpg" alt=""><span class="ja">何 雯嘉</span><span class="en">Wenjia He</span></div>
     <button class="tog" id="tog" type="button" aria-expanded="true" aria-controls="pbody" title="Collapse / 収納">
       <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
@@ -99,9 +99,11 @@ aside{--mute:#a8a8a8;--line:#4a4a4a}
     </div>
   </div>
   <div class="mini" aria-hidden="true">
+    <img class="av" src="photo.jpg" alt="">
     <span>WENJIA HE</span>
   </div>
   <div class="pbody" id="pbody">
+    <img class="av" src="photo.jpg" alt="何 雯嘉 / Wenjia He" width="120" height="120">
     <div>
       <h1><span class="kana ja">か ぶんか</span><span class="ja">何 雯嘉</span><span class="en">Wenjia He</span></h1>
       <div class="role"><span class="ja">ソリューションエンジニア／東京</span><span class="en">Solution engineer, Tokyo</span></div>
