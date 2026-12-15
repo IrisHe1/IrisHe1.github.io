@@ -12,6 +12,7 @@
 html[lang=ja]{--serif:"Shippori Mincho","Cormorant Garamond",serif}
 h1,h2,.lead{font-family:var(--serif);font-weight:500!important;letter-spacing:.01em}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.8 "Outfit","Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
 html[lang=ja] body{font-family:"Zen Kaku Gothic New","Outfit","Hiragino Sans","Noto Sans JP",sans-serif}
@@ -61,6 +62,16 @@ aside{--mute:#a8a8a8;--line:#4a4a4a}
 .skills{display:flex;flex-wrap:wrap;gap:6px}
 .skills span{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:#d6d6d6}
 .cl{display:grid;gap:8px;margin-top:auto}
+.docs form{display:grid;gap:8px}
+.docs label{font-size:14px;color:var(--mute)}
+.docs .row{display:flex;gap:8px}
+.docs input{flex:1;min-width:0;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font:16px inherit;font-family:inherit}
+.docs input:focus{outline:none;border-color:#f4f4f4}
+.docs button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #f4f4f4;background:#f4f4f4;color:#2e2e2e;font:500 15px inherit;font-family:inherit;cursor:pointer}
+.docs button:disabled{opacity:.6;cursor:wait}
+.docs .msg{font-size:13.5px;color:#ffb4a8;min-height:1em}
+.docs li a{text-decoration:none;border-bottom:1px solid currentColor;margin-left:12px;font-size:14px}
+.docs li a:hover{color:#fff}
 .blk h4{margin:0 0 6px;font-family:var(--serif);font-weight:500;font-size:19px}
 .blk ul{list-style:none;margin:0;padding:0}
 .blk li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:#e6e6e6}
@@ -134,6 +145,18 @@ aside{--mute:#a8a8a8;--line:#4a4a4a}
         <li><span class="ja">広東語</span><span class="en">Cantonese</span><small><span class="ja">ネイティブ</span><span class="en">native</span></small></li>
         <li><span class="ja">日本語</span><span class="en">Japanese</span><small><span class="ja">ビジネス（N1）</span><span class="en">business level, JLPT N1</span></small></li>
         <li><span class="ja">英語</span><span class="en">English</span><small><span class="ja">日常会話（TOEIC 670）</span><span class="en">conversational, TOEIC 670</span></small></li>
+      </ul>
+    </div>
+    <div class="blk docs" id="docs">
+      <h4><span class="ja">履歴書・職務経歴書</span><span class="en">Résumé documents</span></h4>
+      <form id="dform" autocomplete="off">
+        <label for="dpw"><span class="ja">パスワードを入力すると閲覧できます。</span><span class="en">Enter the password to view them.</span></label>
+        <div class="row"><input id="dpw" type="password" autocomplete="off" aria-label="Password / パスワード"><button id="dbtn" type="submit"><span class="ja">開く</span><span class="en">Open</span></button></div>
+        <div class="msg" id="dmsg" role="status"></div>
+      </form>
+      <ul id="dlist" hidden>
+        <li><span class="ja">履歴書</span><span class="en">Rirekisho (CV)</span><small><a id="d1v" target="_blank" rel="noopener"><span class="ja">表示</span><span class="en">View</span></a><a id="d1d" download="履歴書_何雯嘉.pdf"><span class="ja">保存</span><span class="en">Save</span></a></small></li>
+        <li><span class="ja">職務経歴書</span><span class="en">Career history</span><small><a id="d2v" target="_blank" rel="noopener"><span class="ja">表示</span><span class="en">View</span></a><a id="d2d" download="職務経歴書_何雯嘉.pdf"><span class="ja">保存</span><span class="en">Save</span></a></small></li>
       </ul>
     </div>
     <div class="cl">
@@ -395,6 +418,34 @@ footer{color:var(--mute);font-size:14px;padding-left:46px}
 
 
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('svg.anim').forEach(v=>{try{v.pauseAnimations()}catch(e){}});
+const dform=document.getElementById('dform'),dmsg=document.getElementById('dmsg'),dbtn=document.getElementById('dbtn'),dpw=document.getElementById('dpw');
+const ub=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+const ja=()=>document.documentElement.lang==='ja';
+dform.addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  const pw=dpw.value;if(!pw)return;
+  dbtn.disabled=true;dmsg.textContent=ja()?'確認中…':'Checking…';
+  try{
+    const cfg=await (await fetch('files/keys.json',{cache:'no-store'})).json();
+    const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+    let raw=null;
+    for(const k of cfg.keys){
+      const kek=await crypto.subtle.deriveKey({name:'PBKDF2',salt:ub(k.salt),iterations:k.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+      try{raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(k.iv)},kek,ub(k.wrapped));break}catch(e){}
+    }
+    if(!raw){dmsg.textContent=ja()?'パスワードが違います。':'Wrong password.';dbtn.disabled=false;return}
+    dmsg.textContent=ja()?'読み込み中…':'Loading…';
+    const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+    const open=async(f,v,d)=>{
+      const buf=new Uint8Array(await (await fetch('files/'+f,{cache:'no-store'})).arrayBuffer());
+      const pdf=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12));
+      const url=URL.createObjectURL(new Blob([pdf],{type:'application/pdf'}));
+      document.getElementById(v).href=url;document.getElementById(d).href=url;
+    };
+    await Promise.all([open('rirekisho.enc','d1v','d1d'),open('shokumu.enc','d2v','d2d')]);
+    dform.hidden=true;document.getElementById('dlist').hidden=false;
+  }catch(e){dmsg.textContent=ja()?'読み込めませんでした。もう一度お試しください。':'Could not load. Please try again.';dbtn.disabled=false}
+});
 const back=document.getElementById('back');
 const showBack=()=>back.classList.toggle('show',scrollY>320);
 addEventListener('scroll',showBack,{passive:true});showBack();
